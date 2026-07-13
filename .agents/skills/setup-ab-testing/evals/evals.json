@@ -1,0 +1,110 @@
+{
+  "skill_name": "setup-ab-testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to A/B test our homepage headline. We currently say 'The All-in-One Project Management Tool' and want to test something benefit-focused. We get about 15,000 visitors/month and our current signup rate is 3.2%.",
+      "expected_output": "Should check for .agents/product-marketing.md first, with .claude/product-marketing-context.md only as fallback for older setups. Should build a proper hypothesis using the framework. Should identify this as an A/B test. Should estimate sample size or explain feasibility based on 15,000 monthly visitors and 3.2% baseline. Should define primary, secondary, and guardrail metrics. Should warn about the peeking problem and recommend a fixed duration. Should provide the response in the structured experiment-plan format.",
+      "assertions": [
+        "Checks for .agents/product-marketing.md first",
+        "Uses the hypothesis framework",
+        "Identifies as A/B test type",
+        "Addresses sample size or feasibility based on traffic and baseline rate",
+        "Defines primary, secondary, and guardrail metrics",
+        "Warns about the peeking problem",
+        "Provides structured experiment plan output"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we want to test like 4 different CTA button colors on our pricing page. is that a good idea?",
+      "expected_output": "Should identify this as an A/B/n test. Should caution that 4 variants require substantially more traffic. Should question whether button color alone is a high-value test. Should recommend reducing scope or testing a more meaningful change if traffic is limited. Should still provide a hypothesis and an explicit recommendation, even if the answer is 'do not test yet.'",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Identifies as A/B/n test",
+        "Cautions about increased traffic needs for 4 variants",
+        "Questions whether button color alone is high-impact",
+        "Suggests reducing scope or testing a bolder change",
+        "Provides a clear recommendation"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our test has been running for 3 days and Variant B is winning with 95% confidence. Should we call it?",
+      "expected_output": "Should immediately address the peeking problem. Should explain that checking results early inflates false positive rates. Should recommend running for the full pre-calculated duration unless a sequential method was chosen in advance or guardrails are badly negative. Should mention risks like day-of-week effects or audience mix shifts.",
+      "assertions": [
+        "Addresses the peeking problem directly",
+        "Explains why early significance is misleading",
+        "Recommends running for full planned duration",
+        "Mentions day-of-week effects or audience mix shifts",
+        "Mentions sequential testing or negative guardrails as exceptions"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Help me set up a multivariate test on our landing page. I want to test the headline, hero image, and CTA button simultaneously.",
+      "expected_output": "Should identify this as an MVT. Should explain that combinations multiply traffic needs. Should calculate or reference the number of combinations if options are implied. Should recommend MVT only if traffic supports it; otherwise suggest sequential A/B tests. Should provide structured test design and note interaction effects.",
+      "assertions": [
+        "Identifies as multivariate test",
+        "Explains that MVT tests combinations",
+        "Addresses much higher traffic requirements",
+        "Calculates or explains combination count logic",
+        "Suggests sequential A/B tests if traffic is insufficient",
+        "Provides structured test plan"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "What metrics should I track for an A/B test on our trial signup page? We're testing a longer form (adds company size and role fields) against the current short form.",
+      "expected_output": "Should use the three-layer metric framework. Should identify form completion rate as primary. Should include lead quality or downstream activation as secondary metrics. Should define guardrails protecting total signup volume and user quality. Should mention that downstream metrics may require a longer observation window.",
+      "assertions": [
+        "Applies primary, secondary, and guardrail framework",
+        "Identifies form completion rate as primary metric",
+        "Includes lead quality or downstream metrics as secondary metrics",
+        "Defines guardrails",
+        "Notes longer observation window for downstream metrics"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Can you help me write copy for our new landing page? We want to test it against the current version.",
+      "expected_output": "Should recognize that this is primarily a copywriting request. Should route to or reference the copywriting skill for writing the actual copy. It may still frame the hypothesis and experiment setup, but it should not present itself as the right skill for producing the full landing page copy.",
+      "assertions": [
+        "Recognizes this as primarily a copywriting task",
+        "References or defers to copywriting skill",
+        "May offer to help with test hypothesis and setup"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "We ran an A/B test on our pricing page for 4 weeks. Control: 2.1% conversion. Variant: 2.4% conversion. 12,000 visitors per variant. Is this statistically significant? Should we ship it?",
+      "expected_output": "Should evaluate significance carefully rather than assuming a winner. Should address whether sample size is sufficient for the observed effect. Should reference 95% confidence as a default threshold if no method is specified. Should distinguish statistical significance from practical significance and give a clear ship, hold, or rerun recommendation.",
+      "assertions": [
+        "Evaluates against statistical significance criteria",
+        "Addresses whether sample size is sufficient for the observed lift",
+        "References 95% confidence threshold as default",
+        "Distinguishes statistical significance from practical significance",
+        "Provides a clear recommendation"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Our pricing page only gets about 300 visits a month. We want to test moving one icon slightly higher. Should we run an experiment?",
+      "expected_output": "Should recommend not running an A/B test in this scenario. Should explain that traffic is too low and the change is too small to justify experimentation. Should suggest a better path such as making the change directly, testing a bolder hypothesis, or using qualitative research.",
+      "assertions": [
+        "Recommends not running a test",
+        "Explains low traffic problem",
+        "Explains that the proposed change is too small",
+        "Suggests a better alternative path"
+      ],
+      "files": []
+    }
+  ]
+}
