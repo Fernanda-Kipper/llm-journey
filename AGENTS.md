@@ -2,7 +2,7 @@
 
 ## Product Overview
 
-YOUR APP NAMEis a Brazilian edtech product that turns free YouTube courses into verifiable, paid certificates. It targets two core buyers: university students who need to log "horas complementares" (mandatory extracurricular hours) and early-career professionals trying to strengthen their LinkedIn and résumé.
+YOUR APP NAME is a Brazilian edtech product that turns free YouTube courses into verifiable, paid certificates. It targets two core buyers: university students who need to log "horas complementares" (mandatory extracurricular hours) and early-career professionals trying to strengthen their LinkedIn and résumé.
 
 **Value proposition:** learning is free and abundant — proof of learning isn't. KipperDev bridges that gap. Students watch curated free courses, pay a small fee in credits to take a timed exam, and walk away with a certificate that has a public verification URL they can share with universities, recruiters, or on LinkedIn.
 
@@ -12,7 +12,12 @@ YOUR APP NAMEis a Brazilian edtech product that turns free YouTube courses into 
 
 ## Documentation Map
 
-Detailed documentation lives in [`docs/`](./docs); see the [README index](./README.md#-documentação) for the full categorized list. The most load-bearing references for an agent are:
+Detailed documentation lives in `docs/`; see the [README index](./README.md#-documenta%C3%A7%C3%A3o) for the full categorized list. The most load-bearing references for an agent are:
 
-- [`GLOSSARY.md`](./GLOSSARY.md) — domain glossary
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) and [`docs/API_DOCUMENTATION.md`](./docs/API_DOCUMENTATION.md) — system shape and endpoints.
+- `.agents/GLOSSARY.md` — domain glossary
+- `.agents/ARCHITECTURE.md` and `docs/API_DOCUMENTATION.md` — system shape and endpoints.
+
+
+# ExecPlans
+
+When writing complex features or significant refactors, use an ExecPlan (as described in .agents/PLANS.md) from design to implementation.
